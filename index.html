@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Свадьба Павла и Валерии</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #fcfcfc;
+            color: #1a1a1a;
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Симуляция экрана смартфона */
+        .phone-wrapper {
+            width: 100%;
+            max-width: 430px;
+            background: #ffffff;
+            min-height: 100vh;
+            box-shadow: 0 0 30px rgba(0,0,0,0.05);
+            position: relative;
+            padding: 40px 24px 60px 24px;
+            overflow-x: hidden;
+        }
+
+        .menu-bar {
+            font-size: 24px;
+            margin-bottom: 30px;
+            cursor: pointer;
+            font-weight: 300;
+        }
+
+        /* --- ЭКРАН 1: Главная (498.jpg) --- */
+        .hero-section {
+            display: flex;
+            margin-bottom: 70px;
+            position: relative;
+        }
+
+        .vertical-date {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            font-weight: 600;
+            line-height: 1.2;
+            letter-spacing: 1px;
+            padding-right: 20px;
+            margin-right: 20px;
+            position: relative;
+            height: fit-content;
+        }
+
+        .vertical-date::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 10px;
+            bottom: -320px;
+            width: 1px;
+            background-color: #1a1a1a;
+        }
+
+        .vertical-date div {
+            margin-bottom: 5px;
+        }
+
+        .hero-content {
+            padding-top: 40px;
+            flex: 1;
+        }
+
+        .names-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            line-height: 1.1;
+            margin-bottom: 15px;
+        }
+
+        .ampersand {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 28px;
+            text-transform: lowercase;
+            display: block;
+            margin: 8px 0;
+            color: #555;
+            font-weight: 400;
+        }
+
+        .invitation-line {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #444;
+            margin-top: 35px;
+            line-height: 1.5;
+        }
+
+        .main-date-string {
+            font-weight: 600;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 35px;
+        }
+
+        .main-place-string {
+            font-size: 13px;
+            color: #555;
+            margin-top: 8px;
+            font-weight: 300;
+        }
+
+        .italic-call {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 24px;
+            margin-top: 35px;
+            color: #1a1a1a;
+        }
+
+        /* --- ЭКРАН 2: Текст и Главное фото (499.jpg) --- */
+        .intro-section {
+            text-align: center;
+            margin-bottom: 60px;
+            padding: 0 10px;
+        }
+
+        .intro-title {
+            font-family: 'Playfair Display', serif;
+
+            font-size: 26px;
+            font-weight: 400;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+
+        .intro-text {
+            font-size: 13px;
+            color: #333;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+        .intro-details {
+            font-size: 13px;
+            font-weight: 500;
+            margin-top: 25px;
+            letter-spacing: 0.5px;
+        }
+
+        .main-photo-container {
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .photo-box {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background-color: #f0f0f0;
+            background-image: url('images/main_couple.jpg'); /* СЮДА ВСТАВИТЬ ОБЩЕЕ ФОТО */
+            background-size: cover;
+            background-position: center;
+            filter: grayscale(100%);
+            margin-bottom: 20px;
+        }
+
+        .photo-under-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 20px;
+            color: #222;
+            line-height: 1.4;
+            padding: 0 15px;
+        }
+
+        /* --- ЭКРАН 3: Жених и Невеста (500.jpg) --- */
+        .avatars-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 45px;
+            margin-bottom: 70px;
+        }
+
+        .avatar-block {
+            text-align: center;
+        }
+
+        .circle-avatar {
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            background-color: #e5e5e5;
+            background-size: cover;
+            background-position: center;
+            filter: grayscale(100%);
+            margin: 0 auto 15px auto;
+        }
+
+        .groom-photo {
+            background-image: url('images/pavel.jpg'); /* СЮДА ВСТАВИТЬ ФОТО ПАВЛА */
+        }
+
+        .bride-photo {
+            background-image: url('images/valeria.jpg'); /* СЮДА ВСТАВИТЬ ФОТО ВАЛЕРИИ */
+        }
+
+        .avatar-label {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 24px;
+            color: #1a1a1a;
+        }
+
+        /* --- ЭКРАН 4: Инфо-блоки (501.jpg) --- */
+        .info-block {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 0 10px;
+        }
+
+        .block-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            font-weight: 400;
+        }
+
+        .block-desc {
+            font-size: 13px;
+            color: #444;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        /* --- ЭКРАН 5: Расписание (504.jpg / 505.jpg) --- */
+        .schedule-section {
+            margin-bottom: 70px;
+        }
+
+        .schedule-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            margin-bottom: 40px;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        .timeline-container {
+            display: flex;
+            flex-direction: column;
+            gap: 35px;
+            padding-left: 5px;
+        }
+
+        .timeline-row {
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .time-cell {
+            width: 75px;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            color: #1a1a1a;
+            padding-top: 2px;
+        }
+
+        .event-cell {
+            flex: 1;
+            padding-left: 15px;
+        }
+
+        .event-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 17px;
+            font-weight: 400;
+            margin-bottom: 6px;
+            color: #000;
+        }
+
+        .event-location {
+            font-size: 11px;
+            color: #777;
+
+text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+
+        .event-text {
+            font-size: 13px;
+            color: #555;
+            line-height: 1.5;
+            font-weight: 300;
+        }
+
+        /* --- ЭКРАН 6: Опрос (503.jpg) --- */
+        .quiz-section {
+            margin-bottom: 40px;
+        }
+
+        .quiz-question {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 18px;
+            letter-spacing: 0.3px;
+            color: #1a1a1a;
+        }
+
+        .options-group {
+            margin-bottom: 35px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 14px;
+            cursor: pointer;
+            font-size: 13px;
+            color: #333;
+            font-weight: 400;
+        }
+
+        .option-item input[type="radio"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 1.5px solid #1a1a1a;
+            border-radius: 50%;
+            margin-right: 14px;
+            outline: none;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .option-item input[type="radio"]:checked::before {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 12px;
+            height: 12px;
+            background-color: #1a1a1a;
+            border-radius: 50%;
+        }
+
+        .submit-button {
+            width: 100%;
+            background-color: #1a1a1a;
+            color: #ffffff;
+            border: none;
+            padding: 16px;
+            border-radius: 40px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: opacity 0.2s;
+        }
+
+        .submit-button:hover {
+            opacity: 0.9;
+        }
+
+        .footer-domain {
+            text-align: center;
+            font-size: 12px;
+            color: #888;
+            margin-top: 50px;
+            letter-spacing: 1px;
+            font-weight: 300;
+        }
+
+        .opros {
+            width: 100%;
+            max-width: 640px; /* Ограничиваем максимальную ширину */
+            margin: 0 auto; /* Центрируем по горизонтали */
+            padding: 0 15px; /* Отступы по краям на мобильных */
+            }
+
+            .opros iframe {
+            width: 100%; /* Растягиваем iframe на всю ширину контейнера */
+            height: auto; /* Высота подстраивается автоматически */
+            min-height: 480px; /* Минимальная высота */
+}
+
+
+    </style>
+</head>
+<body>
+
+    <div class="phone-wrapper">
+        
+        <div class="menu-bar"></div>
+
+        <section class="hero-section">
+            <div class="vertical-date">
+                <div>11</div>
+                <div>08</div>
+                <div>26</div>
+            </div>
+            <div class="hero-content">
+                <h1 class="names-title">
+                    Валерия
+                    <span class="ampersand">and</span>
+                    Павел
+                </h1>
+                <p class="invitation-line">Приглашаем вас разделить с нами радость главного события в нашей жизни</p>
+                <p class="main-date-string">Вторник, 11 Августа 2026</p>
+                <p class="main-place-string">Адрес
+село Бунырево, 66А Кафе: Робинзон</p>
+                <p class="italic-call">Ждем Вас на нашей свадьбе</p>
+            </div>
+        </section>
+
+        <section class="intro-section">
+            <h2 class="intro-title">Дорогой Гость!</h2>
+            <p class="intro-text">Мы рады сообщить Вам, что 11.08.2026 состоится самое главное торжество в нашей жизни — день нашей свадьбы!</p>
+            <p class="intro-text">Приглашаем Вас разделить с нами радость этого незабываемого дня.</p>
+            
+            <p class="intro-details">11.08.2026 в 15:00<br></p>
+
+            
+        </section>
+
+        <section class="avatars-section">
+            <div class="avatar-block">
+                <div class="circle-avatar groom-photo"></div>
+
+<div class="avatar-label">Жених Павел</div>
+            </div>
+            <div class="avatar-block">
+                <div class="circle-avatar bride-photo"></div>
+                <div class="avatar-label">Невеста Валерия</div>
+            </div>
+        </section>
+
+        <section>
+            <div class="info-block">
+                <h3 class="block-title">Меню</h3>
+                <p class="block-desc">Меню разнообразно, поэтому сообщите нам заранее, если у вас есть какие-либо предпочтения или диетические ограничения. После подтверждения вы сможете пройти опрос о своих вкусовых предпочтениях и напитках.</p>
+            </div>
+
+       
+
+            <div class="info-block">
+                <h3 class="block-title">Примечание</h3>
+                <p class="block-desc">Будем благодарны, если вы воздержитесь от криков "Горько" на празднике, ведь поцелуй — это знак выражения чувств, он не может быть по заказу.</p>
+            </div>
+        </section>
+
+        <section class="schedule-section">
+            <h2 class="schedule-title">Свадебное расписание</h2>
+            
+            <div class="timeline-container">
+                
+                <div class="timeline-row">
+                    <div class="time-cell">15:00</div>
+                    <div class="event-cell">
+                        <h4 class="event-name">Сбор гостей</h4>
+                        <p class="event-location">Welcome-зона</p>
+                        <p class="event-text">Приветственные напитки, легкий фуршет и встреча долгожданных гостей.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-row">
+                    <div class="time-cell">16:00</div>
+                    <div class="event-cell">
+                        <h4 class="event-name">Выездная регистрация</h4>
+                        <p class="event-location"></p>
+                        <p class="event-text">Самый торжественный и трогательный момент нашего дня. Обмен клятвами.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-row">
+                    <div class="time-cell">16:30</div>
+                    <div class="event-cell">
+                        <h4 class="event-name">Банкет</h4>
+                        <p class="event-location"></p>
+                        <p class="event-text">Праздничный ужин, поздравления, танцы. В завершении блока продаем свадебный торт!</p>
+                    </div>
+                </div>
+
+                <div class="timeline-row">
+                    <div class="time-cell">22:00</div>
+                    <div class="event-cell">
+                        <h4 class="event-name">Завершение вечера</h4>
+                        <p class="event-location"></p>
+                        <p class="event-text">Провожаем этот незабываемый день в душевной атмосфере песнями под гитару до 22:30.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="quiz-section">
+            <h2 class="schedule-title" style="margin-bottom: 25px;">Подтверждение</h2>
+            <p class="intro-text" style="text-align: left; margin-bottom: 30px;">Пожалуйста, ответьте на несколько вопросов, чтобы мы сделали ваш вечер максимально комфортным.</p>
+
+            <form onsubmit="alert('Форма успешно отправлена! Спасибо.'); return false;">
+                
+            <div class="opros"><iframe src="https://docs.google.com/forms/d/e/1FAIpQLScU62bJ05x5cYPgegvuFBzx-oF8uuDuzJRkdTvSHkTIDmwLqg/viewform?embedded=true" width="250" height="800" frameborder="0" marginheight="0" marginwidth="0" style="border: none;">Загрузка…</iframe>
+                </div>
+        <div class="footer-domain">valeria-and-pavel</div>
+
+    </div>
+
+</body>
+</html>
